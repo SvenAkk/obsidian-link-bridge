@@ -107,8 +107,11 @@
       const status = document.getElementById("status");
       const destination = document.getElementById("destination");
       const openLink = document.getElementById("open-link");
+      let redirectTimer = null;
 
       function fail(message) {
+        if (redirectTimer !== null) window.clearTimeout(redirectTimer);
+        redirectTimer = null;
         title.textContent = "Link not opened";
         status.textContent = message;
         destination.textContent = "";
@@ -130,42 +133,49 @@
         return Number.isSafeInteger(line) && line >= 1 && line <= MAX_LINE ? line : null;
       }
 
-      const fragment = window.location.hash.startsWith("#")
-        ? window.location.hash.slice(1)
-        : "";
-      const params = new URLSearchParams(fragment);
-      const path = params.get("path") || "";
-      const rawLine = params.get("line");
-      const line = parseLine(rawLine);
+      function openFromFragment() {
+        const fragment = window.location.hash.startsWith("#")
+          ? window.location.hash.slice(1)
+          : "";
+        const params = new URLSearchParams(fragment);
+        const path = params.get("path") || "";
+        const rawLine = params.get("line");
+        const line = parseLine(rawLine);
 
-      if (!validVaultPath(path)) {
-        fail("The link does not contain a valid vault-relative Markdown path.");
-        return;
+        if (!validVaultPath(path)) {
+          fail("The link does not contain a valid vault-relative Markdown path.");
+          return;
+        }
+
+        if (rawLine !== null && line === null) {
+          fail("The requested line number is invalid.");
+          return;
+        }
+
+        const query = [
+          `vault=${encodeURIComponent(VAULT)}`,
+          `filepath=${encodeURIComponent(path)}`
+        ];
+        if (line !== null) query.push(`line=${line}`);
+
+        const obsidianUri = `obsidian://advanced-uri?${query.join("&")}`;
+        const label = line === null ? path : `${path}:${line}`;
+
+        if (redirectTimer !== null) window.clearTimeout(redirectTimer);
+        history.replaceState(null, "", `${location.pathname}${location.search}`);
+        title.textContent = "Opening Obsidian";
+        status.textContent = "Your device may ask permission to open the app.";
+        destination.textContent = label;
+        openLink.href = obsidianUri;
+        openLink.style.display = "inline-block";
+
+        redirectTimer = window.setTimeout(() => {
+          window.location.href = obsidianUri;
+        }, 80);
       }
 
-      if (rawLine !== null && line === null) {
-        fail("The requested line number is invalid.");
-        return;
-      }
-
-      const query = [
-        `vault=${encodeURIComponent(VAULT)}`,
-        `filepath=${encodeURIComponent(path)}`
-      ];
-      if (line !== null) query.push(`line=${line}`);
-
-      const obsidianUri = `obsidian://advanced-uri?${query.join("&")}`;
-      const label = line === null ? path : `${path}:${line}`;
-
-      history.replaceState(null, "", `${location.pathname}${location.search}`);
-      status.textContent = "Your device may ask permission to open the app.";
-      destination.textContent = label;
-      openLink.href = obsidianUri;
-      openLink.style.display = "inline-block";
-
-      window.setTimeout(() => {
-        window.location.href = obsidianUri;
-      }, 80);
+      window.addEventListener("hashchange", openFromFragment);
+      openFromFragment();
     })();
   </script>
 </body>
