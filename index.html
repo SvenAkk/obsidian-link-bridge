@@ -108,8 +108,46 @@
       const destination = document.getElementById("destination");
       const openLink = document.getElementById("open-link");
       let redirectTimer = null;
+      let handoffTimer = null;
+      let awaitingHandoff = false;
+      let hiddenAfterLaunch = false;
+
+      function resetHandoff() {
+        window.clearTimeout(handoffTimer);
+        awaitingHandoff = false;
+        hiddenAfterLaunch = false;
+      }
+
+      function armHandoff() {
+        resetHandoff();
+        awaitingHandoff = true;
+        // Do not close a long-abandoned tab after an unrelated app switch.
+        handoffTimer = window.setTimeout(resetHandoff, 60000);
+      }
+
+      function tryClose() {
+        try { window.close(); } catch (_) { /* Browser policy may deny closing. */ }
+        status.textContent = "If Obsidian opened, you can close this tab. Otherwise, use the link below.";
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        // Visibility is a handoff hint, not proof that Obsidian opened.
+        // Avoid blur: an app-permission dialog can also take focus.
+        if (awaitingHandoff && document.visibilityState === "hidden") {
+          awaitingHandoff = false;
+          hiddenAfterLaunch = true;
+          tryClose();
+        } else if (hiddenAfterLaunch && document.visibilityState === "visible") {
+          // Some mobile browsers defer closing while backgrounded.
+          resetHandoff();
+          tryClose();
+        }
+      });
+
+      openLink.addEventListener("click", armHandoff);
 
       function fail(message) {
+        resetHandoff();
         if (redirectTimer !== null) window.clearTimeout(redirectTimer);
         redirectTimer = null;
         title.textContent = "Link not opened";
@@ -134,6 +172,7 @@
       }
 
       function openFromFragment() {
+        resetHandoff();
         const fragment = window.location.hash.startsWith("#")
           ? window.location.hash.slice(1)
           : "";
@@ -170,6 +209,8 @@
         openLink.style.display = "inline-block";
 
         redirectTimer = window.setTimeout(() => {
+          redirectTimer = null;
+          armHandoff();
           window.location.href = obsidianUri;
         }, 80);
       }
