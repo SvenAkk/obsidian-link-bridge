@@ -164,6 +164,21 @@
         return segments.every((segment) => segment && segment !== "." && segment !== "..");
       }
 
+      function financeDestination(path) {
+        const folders = new Map([
+          ["Investments", "03 Investments"],
+          ["Successie", "04 Successie"],
+          ["Meetings", "05 Meetings"]
+        ]);
+        const parts = path.split("/");
+        if (parts.length < 4 || parts[0] !== "20_Work" || parts[1] !== "Finance" || !folders.has(parts[2])) return path;
+        parts[2] = folders.get(parts[2]);
+        // Early PDF editions omitted the Markdown extension on some note links.
+        const last = parts.length - 1;
+        if (parts[last] && !parts[last].includes(".")) parts[last] += ".md";
+        return parts.join("/");
+      }
+
       function parseLine(value) {
         if (value === null || value === "") return null;
         if (!/^\d+$/.test(value)) return null;
@@ -177,7 +192,7 @@
           ? window.location.hash.slice(1)
           : "";
         const params = new URLSearchParams(fragment);
-        const path = params.get("path") || "";
+        const path = financeDestination(params.get("path") || "");
         const rawLine = params.get("line");
         const line = parseLine(rawLine);
 
