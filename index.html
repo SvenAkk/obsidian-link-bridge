@@ -181,6 +181,11 @@
       }
 
       const portfolioRoutes = new Map([
+  ["1fc037d69d9e8ed966acc83cb651977ab09d6af8738c98760c4d2067571c0a35", "YEdJnm/PUqCFRQI2X6zuJ23BPY3HLc7szXYyr0x7GtLClySvCLv0bAB98Ssi2zqsJ1wrnqunmfQ4SiW8e6KXORAuzXNb179cXxCXCSH3i7v9ExmLbguoOA735TVYItv0pv8H/Bi3v9ZiQtA5w9S24ih+WXI3/qxj"],
+  ["64f454ba51b3623c3e07bde81e4845d6ef6f83d52d790013940e414cb75c7843", "Fegtz0EvlNU6yHeFJ5BMmfLDM2wvqIvmlB+f2MXiQX2UfysCcqOQBk4xo17EdpkaGuIQsqtDgJcNEb6vyKSrpDy8wXlygJny0QayFq1ijO2TD1Zh5wxztJjAbYhT5Lw4WCK7cAz6Juw="],
+  ["66c6019b3b2f4bab90d68777c4f5c5ce086e17747c9e9d4fcbfdd3156e238710", "a3e+vDfav9jGQWrdrqYBtMFEkuFOVKSMK0ODirhFy6siIEKTzDeooxfk4gFbC9qwK5ZtE7HHDDkO6UA3KASrsvZoq3eCrRrLV0YB0sjegkTOlolxBsKwaVM2VXhLS/8xmmYpMpWgGdvRYA=="],
+  ["cd8a23f05cf03fecbf493f9aab1c02f47449b5912318b6e14a68e9ad0f335e9d", "j4yVUndj+GowWTpD/mmz2dl055bW/de9R8cz17tb4w/5bNLmyjwGYZ87zPB0w4cGLnvh1Gf+im9sfCyCFTLRfXT8Jm8IjrbEf9cGErU5V/ZGxKraQUrrgIPsJI06eYr1Rdw03hCAj9pfC8En9X75RR/X1YPXdD4="],
+  ["e6b3ebeb79db9cfc4b45c8dc38e4d2ff1857ee5ca40cb3e6f9554a1f3b3bb47f", "z5xWS457aYCui0zbvm/W/dSg8xhrqzk5te9hlXNwmNBDa9w3woVKk8SLMIdpwqxixzrBaLhAQHFHGC1fCSS6RFHK9sQaE17apnaD03p16/DQ9WRSLtZB1IlL"],
   ["a2f6c3d78ca90c2507bf541c2bb49695547a20414dfdaffe473d987fbbd9bfe6", "lcr9Py3Ccsc7fAb7Bjzb+JAFiH/zRQV8e49o7oZHKVgUJN7joju+QMUX9Y7tn/hqbfRPLZ92DqEZe0mtdUWqRMV+mKA271CB9MP85RFWPZ3uOCBH1GVNxd657H6aXK0RpgBnN0q0PPWB"],
   ["015d9825b13d4bde2fe33faddd035a0f40813531ed579f7a06558b33c549d10e", "girRPPoCLZxwjRXhigo4NXFuMaUIP4UWwuyxc/gpI3idHuXZ0wMR9rh67A2vG4zQvK0cF1sEIDUuVdqdhSXn4wOga8s="],
   ["c974f76ff807cd20ecfda4f508cd8e6dba2f539fb38595efa86e90491f2471e4", "AsvhOb38NmL492Cd7FTSUYBY5BMxghXUuyfnfi/fMA3ig3cEvpJvFYG40tS4F4XhrYLiu9NuNlEgKMQLvUvcxR+2x/AGq7jdNln8Xvh+DiYvozIrLA0/osFjASYpr2UDn8HsM3ZdvXkH"],
@@ -409,7 +414,7 @@
 
       async function supportingPortfolioPath(path) {
         const parts = path.split("/");
-        if (parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && !(parts[1] === "AI and PKM" && parts[2] === "Reports")) return path;
+        if (parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && parts[1] !== "Rotaract" && !(parts[1] === "AI and PKM" && parts[2] === "Reports")) return path;
         const encoder = new TextEncoder();
         for (let count = parts.length; count >= 3; count--) {
           const prefix = parts.slice(0, count).join("/") + (count < parts.length ? "/" : "");
@@ -427,7 +432,7 @@
       }
 
       async function portfolioDestination(path) {
-        if (path.startsWith("20_Work/AI and PKM/Reports/") && path.endsWith(".md")) return supportingPortfolioPath(path);
+        if ((path.startsWith("20_Work/AI and PKM/Reports/") || path.startsWith("20_Work/Rotaract/")) && path.endsWith(".md")) return supportingPortfolioPath(path);
         if (!path.startsWith("20_Work/Finance/") || !path.endsWith(".md")) return path;
         const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(path));
         const key = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
