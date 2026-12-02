@@ -168,7 +168,8 @@
         const folders = new Map([
           ["Investments", "03 Investments"],
           ["Successie", "04 Successie"],
-          ["Meetings", "05 Meetings"]
+          ["Meetings", "05 Overleg"],
+          ["05 Meetings", "05 Overleg"]
         ]);
         const parts = path.split("/");
         if (parts.length < 4 || parts[0] !== "20_Work" || parts[1] !== "Finance" || !folders.has(parts[2])) return path;
