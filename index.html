@@ -181,6 +181,9 @@
       }
 
       const portfolioRoutes = new Map([
+  ["015d9825b13d4bde2fe33faddd035a0f40813531ed579f7a06558b33c549d10e", "girRPPoCLZxwjRXhigo4NXFuMaUIP4UWwuyxc/gpI3idHuXZ0wMR9rh67A2vG4zQvK0cF1sEIDUuVdqdhSXn4wOga8s="],
+  ["c974f76ff807cd20ecfda4f508cd8e6dba2f539fb38595efa86e90491f2471e4", "AsvhOb38NmL492Cd7FTSUYBY5BMxghXUuyfnfi/fMA3ig3cEvpJvFYG40tS4F4XhrYLiu9NuNlEgKMQLvUvcxR+2x/AGq7jdNln8Xvh+DiYvozIrLA0/osFjASYpr2UDn8HsM3ZdvXkH"],
+  ["da5a39e10d0985ad7de451d23e5fe16d18954696a4cf04e126ce829331781a30", "dMKhsxpOl5NxtO1i8NNc9XjrpCJLEoW9an25JhZ/kPc5chQ10t4ElQoJ4tK9xcFwHm9ygBekbFW9e62KCeccd3yd1LsFe39g+cJ+budadOX3l8P1jvPktVDmTWUXlh/QWvilNR8vTdc="],
   ["1175a88d268b4a0ff180ea587c5a95e97e2f3531e824cef7ebde21aea7f27873", "4W34EdCMIFq9r/cKEZt5BoKJJ3Np8DxyV3ZeikwdiinrRxWcTPjtHCPO864qCNpzuzyEQcqVJlH9baHSx+GOJ1tOY74HWtTHVGNxWonzYfsVT5W3BU+C+s3aV0ROtX57Eg5ORIFbLzq6PwX8gmptS90kDkjUbQ=="],
   ["1872800b4ae662d2a4b6c608f534523b433ec07bfe9f54e086e5d4518db683bd", "WLiNMy9jPSbqltCh3s6hUFGq/ZV6zLuDTRQOcRIdmZrfSj2MLhK4efXk89TmpwNP8qyfqgK7boy0iemFU/jQAkmv3ReD7l02EqzEZUiGKnAetvcLETvN9EUFwQK3CoOk+brj0+4sOQHzQNp2DTuQhad+kD0y0io="],
   ["1a13de29d1e2f8780f50a3ee700bff35b0eb848823ca078b4278ce93bf6e37b9", "DrTja6a52LJU0huAWhx4um1hZ+yD0PeajuNXlqHOyYe0DC96GbVoq350xQjvInb3PqODk5nU9xkDmI0amdwJ3gfX11imwtLfOqIeDWJ2UZYy7kjh/snGgcNP79LsW1kIHXI="],
@@ -405,7 +408,7 @@
 
       async function supportingPortfolioPath(path) {
         const parts = path.split("/");
-        if (parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax") return path;
+        if (parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes") return path;
         const encoder = new TextEncoder();
         for (let count = parts.length; count >= 3; count--) {
           const prefix = parts.slice(0, count).join("/") + (count < parts.length ? "/" : "");
