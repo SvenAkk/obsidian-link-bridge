@@ -179,6 +179,23 @@
         return parts.join("/");
       }
 
+      async function portfolioDestination(path) {
+        if (!path.startsWith("20_Work/Finance/") || !path.endsWith(".md")) return path;
+        const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(path));
+        const key = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
+        const folder = "20_Work/Finance/01 Familieportefeuille/";
+        const name = path.split("/").pop();
+        switch (key) {
+          case "708b23d823ccbe162b853c422781e696699445fe8647167cbd963fe517ad7d88": return folder + name;
+          case "24b9f85ced9b1b8e016d9a927de864b1937b50afbd21a015d685b7edcd35a5a1": return folder + name;
+          case "4470b8b0e625781fcd2b7fcf53537f64f86db73e49ed684034536fdb9bcf7a2a": return folder + name;
+          case "17503ef3505d25b02912925a337465bb029124bc9feb89571e9ef8f1413e0135": return folder + name.replace(/\.md$/, " - Fondsbesluiten.md");
+          case "3ad54bce8003dd1d4019be4acdf1e91526f5db2858bfd4cba77057a44c2bdb86": return folder + name.split(" - ")[0] + " Sachs - Financiering en kapitaalopvragingen.md";
+          case "a9aa2cf689af412435fcda428d4094c1b9469ee095123d9b18187f3f8b71a600": return folder + "Portefeuillecijfers en posities.md";
+          default: return path;
+        }
+      }
+
       function parseLine(value) {
         if (value === null || value === "") return null;
         if (!/^\d+$/.test(value)) return null;
@@ -186,13 +203,22 @@
         return Number.isSafeInteger(line) && line >= 1 && line <= MAX_LINE ? line : null;
       }
 
-      function openFromFragment() {
+      let navigationRequest = 0;
+      async function openFromFragment() {
         resetHandoff();
         const fragment = window.location.hash.startsWith("#")
           ? window.location.hash.slice(1)
           : "";
         const params = new URLSearchParams(fragment);
-        const path = financeDestination(params.get("path") || "");
+        const request = ++navigationRequest;
+        let path = financeDestination(params.get("path") || "");
+        try {
+          path = await portfolioDestination(path);
+        } catch {
+          if (request === navigationRequest) fail("The local link lookup could not be completed.");
+          return;
+        }
+        if (request !== navigationRequest) return;
         const rawLine = params.get("line");
         const line = parseLine(rawLine);
 
