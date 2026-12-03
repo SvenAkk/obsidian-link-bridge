@@ -181,6 +181,7 @@
       }
 
       const portfolioRoutes = new Map([
+  ["c1b0bf3dcff5ee423d2d7009b2512827933de66e4f7f6de9f81670ea8ab399d7", "R/qBZEOQgDb07PZSrDk21kubiSrE52LmVxkGRDhxjEzs3/E4dRRoWanBt6Tzc0log4E5uyHoo44v+R18PHMYt9Le2bUtXSHNeSBO0aTSTGuaFuN5tpiKLdJGu9SF6qh63Bv17mbampcL3KaS+Rd5mamF1KhMNiylQR80zhukmSKoJFWB"],
   ["fe6d7fe9c9d16c74aeea7ab4fe32e4e0dcb6ee8ba3f9581f7e5f3b0670e864da", "ZMJ7r6losKwwrKGA9OQLLvIVkDIvp/0rElkTAVD60IaXTkNTHNRVeAy99yZk9FR0P9zVt13j7Us5yF2SBWj7L3i1IqT8YVU/XDstSuS+5XT+JVtY4nA0Z6J7sNDiFjj/O65O6oPYtuP8IQ=="],
   ["9ccae1d6c0de47c92fcf21a5aebf30abb3e3c065e5fb7ec587dd6ac8693287a8", "cAbCExICFfmu2WHC2PaUc53Yh/4HBDHBcVXK+dqqMbaaHztL/9tGkuRlD5uFohAsEJnhy/+Nz7jsuwhhNhekxAp4PSvVG6UByyoCVctBgs132ZKKNg=="],
   ["5ed361dc67a778c704dd0603f3748c9366e1e8efcd02fb2982de35c07c3c797b", "tw7xVMKDdAkACc8L5nRn/R5myJxGF1WOqIdpbAxr0t5yZhhiRTnEwuet6gJMBXJ8CXXiAMQm842W9jrEspWcjydWwxKecmlXjW+7vBQ24OhQEOjsCvJrOmo1Wo4DjKL2PxtWWRkVlAgHi2YLfPvSNVXrnrRiEQoyC5tLheTxB+Y0X2rx3CY="],
@@ -532,7 +533,7 @@
 
       async function supportingPortfolioPath(path) {
         const parts = path.split("/");
-        if (parts[1] !== "Fitness" && parts[2] !== "01 Familieportefeuille" && parts[1] !== "IT and Infrastructure" && parts[1] !== "Health" && parts[1] !== "Personal" && parts[1] !== "Wine" && !(parts[1] === "People" && parts[2] === "Social Dining") && parts[1] !== "Real Estate" && parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && !(parts[1] === "Travel" && parts[2] === "Trips") && parts[1] !== "Rotaract" && !((parts[1] === "AI and PKM" || parts[1] === "IT and Infrastructure") && parts[2] === "Reports")) return path;
+        if (parts[2] !== "02 Successie" && parts[1] !== "Fitness" && parts[2] !== "01 Familieportefeuille" && parts[1] !== "IT and Infrastructure" && parts[1] !== "Health" && parts[1] !== "Personal" && parts[1] !== "Wine" && !(parts[1] === "People" && parts[2] === "Social Dining") && parts[1] !== "Real Estate" && parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && !(parts[1] === "Travel" && parts[2] === "Trips") && parts[1] !== "Rotaract" && !((parts[1] === "AI and PKM" || parts[1] === "IT and Infrastructure") && parts[2] === "Reports")) return path;
         const encoder = new TextEncoder();
         for (let count = parts.length; count >= 3; count--) {
           const prefix = parts.slice(0, count).join("/") + (count < parts.length ? "/" : "");
@@ -585,7 +586,7 @@
         let path = financeDestination(params.get("path") || "");
         try {
           path = await portfolioDestination(path);
-          if (path.startsWith("20_Work/Finance/01 Familieportefeuille/")) path = await supportingPortfolioPath(path);
+          if (path.startsWith("20_Work/Finance/01 Familieportefeuille/") || path.startsWith("20_Work/Finance/02 Successie/Onderbouwing/Reports/")) path = await supportingPortfolioPath(path);
         } catch {
           if (request === navigationRequest) fail("The local link lookup could not be completed.");
           return;
