@@ -181,6 +181,7 @@
       }
 
       const portfolioRoutes = new Map([
+  ["9ccae1d6c0de47c92fcf21a5aebf30abb3e3c065e5fb7ec587dd6ac8693287a8", "cAbCExICFfmu2WHC2PaUc53Yh/4HBDHBcVXK+dqqMbaaHztL/9tGkuRlD5uFohAsEJnhy/+Nz7jsuwhhNhekxAp4PSvVG6UByyoCVctBgs132ZKKNg=="],
   ["5ed361dc67a778c704dd0603f3748c9366e1e8efcd02fb2982de35c07c3c797b", "tw7xVMKDdAkACc8L5nRn/R5myJxGF1WOqIdpbAxr0t5yZhhiRTnEwuet6gJMBXJ8CXXiAMQm842W9jrEspWcjydWwxKecmlXjW+7vBQ24OhQEOjsCvJrOmo1Wo4DjKL2PxtWWRkVlAgHi2YLfPvSNVXrnrRiEQoyC5tLheTxB+Y0X2rx3CY="],
   ["c32f6a38b593ecc7eedec6098b1d8d1273a26f2aea219a6dc3f3eafbbd1b1b5f", "LcTkvR+jI6UlY6IBf0ltbv1NAHfUve+Ebk2ilKL0tMRORTsbwuTSm3AMyF0IulekdyWh+BidAdD3hA9y7yEJkGo8EOdEKpdBiluCWmhw9p/f3qCOH4Wb7Dtx2CdHNmPlOJk9yubCz9ZpsocFHOrnh/+tiJHe4Fgxq26UowiXDbkdIQWYy6OvcL5Hh6uyu+tjXcAtnXUexIdJv8/tlOxopcRAV467U2NYirIj8xlAd5v8+gnaMU6x7Ic5"],
   ["9b2d0c3ea2a625d9400d0c2b4ea3dad56c805afe04835ef3234ec1de303cefe5", "MI/YlUosM0jPeXvb9M8GiPWbwJrvvoyaiPQRPjuxtWxtYEWQOdU9igOBlkiDT8NAC8hdmLMY2r2VPY3sUZiD4rJW8CPMvJHqhdtv5jo/d6sMiRVJ7HOGm6xfI7+RQNxdJKo2s4fcewtssQ/n27CMUw9dVENrJjBlUHH3wd8M3KrXcZ/o4/SNjKjTWju2OmphaW/Sy/h5tonkB7yw99kSEqqTMK335CCiAQ=="],
@@ -530,7 +531,7 @@
 
       async function supportingPortfolioPath(path) {
         const parts = path.split("/");
-        if (parts[2] !== "01 Familieportefeuille" && parts[1] !== "IT and Infrastructure" && parts[1] !== "Health" && parts[1] !== "Personal" && parts[1] !== "Wine" && !(parts[1] === "People" && parts[2] === "Social Dining") && parts[1] !== "Real Estate" && parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && !(parts[1] === "Travel" && parts[2] === "Trips") && parts[1] !== "Rotaract" && !((parts[1] === "AI and PKM" || parts[1] === "IT and Infrastructure") && parts[2] === "Reports")) return path;
+        if (parts[1] !== "Fitness" && parts[2] !== "01 Familieportefeuille" && parts[1] !== "IT and Infrastructure" && parts[1] !== "Health" && parts[1] !== "Personal" && parts[1] !== "Wine" && !(parts[1] === "People" && parts[2] === "Social Dining") && parts[1] !== "Real Estate" && parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && !(parts[1] === "Travel" && parts[2] === "Trips") && parts[1] !== "Rotaract" && !((parts[1] === "AI and PKM" || parts[1] === "IT and Infrastructure") && parts[2] === "Reports")) return path;
         const encoder = new TextEncoder();
         for (let count = parts.length; count >= 3; count--) {
           const prefix = parts.slice(0, count).join("/") + (count < parts.length ? "/" : "");
@@ -548,7 +549,7 @@
       }
 
       async function portfolioDestination(path) {
-        if ((path.startsWith("20_Work/IT and Infrastructure/") || path.startsWith("20_Work/Health/") || path.startsWith("20_Work/Personal/") || path.startsWith("20_Work/Wine/") || path.startsWith("20_Work/People/Social Dining/") || path.startsWith("20_Work/Real Estate/") || path.startsWith("20_Work/AI and PKM/Reports/") || path.startsWith("20_Work/Rotaract/") || path.startsWith("20_Work/IT and Infrastructure/Notes/Smart Home/") || path.startsWith("20_Work/IT and Infrastructure/Reports/") || path.startsWith("20_Work/Travel/Trips/")) && path.endsWith(".md")) return supportingPortfolioPath(path);
+        if ((path.startsWith("20_Work/Fitness/Reports/") || path.startsWith("20_Work/IT and Infrastructure/") || path.startsWith("20_Work/Health/") || path.startsWith("20_Work/Personal/") || path.startsWith("20_Work/Wine/") || path.startsWith("20_Work/People/Social Dining/") || path.startsWith("20_Work/Real Estate/") || path.startsWith("20_Work/AI and PKM/Reports/") || path.startsWith("20_Work/Rotaract/") || path.startsWith("20_Work/IT and Infrastructure/Notes/Smart Home/") || path.startsWith("20_Work/IT and Infrastructure/Reports/") || path.startsWith("20_Work/Travel/Trips/")) && path.endsWith(".md")) return supportingPortfolioPath(path);
         if (!path.startsWith("20_Work/Finance/") || !path.endsWith(".md")) return path;
         const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(path));
         const key = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
