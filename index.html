@@ -181,6 +181,11 @@
       }
 
       const portfolioRoutes = new Map([
+  ["3de9e023cf1401c8189959ff79a980b3c2a5a6d7dcc02e3e4de42cf8689e58a7", "13LifD90XY8Qs+WSbDWSSZp2a1+dv/7VAlvUozeDeVqXdSJO4ly9CHbSrrNlI5gpPfgGfTt+QrhdGZSnBJ4k6q7r9t0MundJKhNJpAhwHHC5mARDg+gO6CXIFd59WLafkBNw73lJCP/ylXeXDHyAkrnaxkYGo1T6IoBTlyY4vitHlFD7TYCglTn0z1P6swaf2fmT1w8+ldVD3CYvdcA28ieJEsFxYnuMd3EYzNa1+SOey1s2/xTmPnEM"],
+  ["780b2fa61ece72ed3db87a88c5d9b40978e4eff56cc2f1ceea59af0df54ec9aa", "K5xfJ6C9RZU1xTwqephYlpZWMjLwuF1E0r6vmgLniLPNeChpu+QDpnxvGZN8nh8C0lbTxVxej4amPfhYWIHn2G2QHkVHssm6bG4+8uX/yz/uFuUzCgbceVl0Y6OEfPGDl51RqsAaS1eQW8JkhJxTpnaA6hVHnUC12W6IjJBEX/MlQMvd6mX5M+lRPZbYhw=="],
+  ["905605f71bb8dbdac7b2d72804e2605b61728f378604dc3371b456a9926f1a9b", "9wzRwh1mJrruSMqdyHK91y0XVWK17ryuufAuXqvExe0OBv5ipqCTXdsQX5xwvXQEF6p3C8fYzIpsZoZ/4Uv0uRcHgyg8h+HQl2soy53Fl5zok5wUVvDs6bZ7506kD7YLVAh6A3VEUqdQDVn1XPCKtjs="],
+  ["9f43875f697af1388c7e6d0ac1db079ec95f1939bf6cf11c319ddaa1f458be16", "Z+NUVSH+bP2oAC6RF6WkZ8zosoPwdJWbXJF+PhvsEuGk6vwqaty5Moi/pPmIns/Ww6uku3fXQ4c/HWUmSHkgV8HqQOMmrY1w3waFkgeicSHF0LBXTfSWBDmOetT/fYVfyFuW6LPai6LXkJSw0gMRM1lYtwGlDdkTj7F+ed6WQ9LntW8Rs939IZ6D4P/x"],
+  ["f842961b313729c198fb8c8ae2f08f530699ff93809ed1ccc9cb9479b60fae32", "We5afLvc37kN0BBwJNj6vo73Gfm1zo5WUBZvmjJltle5fdb5YAfMdx5KyCRXJUjb4bwNNscFBU2+HhIIyqTfZBJEup5m+qkEhWnpjdGOZOGNuMpIVze0rj+Y2xD04g=="],
   ["4212e214379fed66eb01d75435eddcf90dd0e78f5023580196be3de28dd9c362", "+zXIFjoKZeiwiPyVPwiqvZ3Kz0c+y3kllFi/ZV2jTABSyatacU2mQ4KGbC2S2O7XW/AYs7sbu1b/a9aDAJ/vK057xOf7vhVT6nw3V8a2PxHwwK+KgDagl12tc57OM/ZoQ6JZKAGEdEiuiQ=="],
   ["4aad50ddfaac46795690f1b1f5e5fb5cd1864d7473610dc666fa9b62d0711bc0", "XWUPc/xfUCO7usqbR5l/MaYYvdwfeAO14q2oK+HmmpMdLcow8859mSYRgeq84lcvWFD0LcD+Lbt6R4S6eWwpubxG9a4NZPQ/wW0vpxg6n5hLgfys/r7ky3HcWYoAlFI0sygn0HqG63Z5dGI="],
   ["72c84708d47c515e32103fffcd5d73c4dbc76d186e39170f1389497aab2b6d11", "pZK1YKIxS06ZugmSUAbS5b3xqChrXirB5nYq4fxmcBEyK0QzvaiIOGcR4X9WenlJepEMFpWuaL4o2Z45sW+WFzumWa3cc9ilaEcLn7ZBKIMbPfGs6g4di1vvfVt7tB588fgy13fR1lU="],
@@ -481,7 +486,7 @@
 
       async function supportingPortfolioPath(path) {
         const parts = path.split("/");
-        if (parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && !(parts[1] === "Travel" && parts[2] === "Trips") && parts[1] !== "Rotaract" && !((parts[1] === "AI and PKM" || parts[1] === "IT and Infrastructure") && parts[2] === "Reports")) return path;
+        if (parts[1] !== "Real Estate" && parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && !(parts[1] === "Travel" && parts[2] === "Trips") && parts[1] !== "Rotaract" && !((parts[1] === "AI and PKM" || parts[1] === "IT and Infrastructure") && parts[2] === "Reports")) return path;
         const encoder = new TextEncoder();
         for (let count = parts.length; count >= 3; count--) {
           const prefix = parts.slice(0, count).join("/") + (count < parts.length ? "/" : "");
@@ -499,7 +504,7 @@
       }
 
       async function portfolioDestination(path) {
-        if ((path.startsWith("20_Work/AI and PKM/Reports/") || path.startsWith("20_Work/Rotaract/") || path.startsWith("20_Work/IT and Infrastructure/Notes/Smart Home/") || path.startsWith("20_Work/IT and Infrastructure/Reports/") || path.startsWith("20_Work/Travel/Trips/")) && path.endsWith(".md")) return supportingPortfolioPath(path);
+        if ((path.startsWith("20_Work/Real Estate/") || path.startsWith("20_Work/AI and PKM/Reports/") || path.startsWith("20_Work/Rotaract/") || path.startsWith("20_Work/IT and Infrastructure/Notes/Smart Home/") || path.startsWith("20_Work/IT and Infrastructure/Reports/") || path.startsWith("20_Work/Travel/Trips/")) && path.endsWith(".md")) return supportingPortfolioPath(path);
         if (!path.startsWith("20_Work/Finance/") || !path.endsWith(".md")) return path;
         const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(path));
         const key = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
