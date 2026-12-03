@@ -181,6 +181,7 @@
       }
 
       const portfolioRoutes = new Map([
+  ["5ed361dc67a778c704dd0603f3748c9366e1e8efcd02fb2982de35c07c3c797b", "tw7xVMKDdAkACc8L5nRn/R5myJxGF1WOqIdpbAxr0t5yZhhiRTnEwuet6gJMBXJ8CXXiAMQm842W9jrEspWcjydWwxKecmlXjW+7vBQ24OhQEOjsCvJrOmo1Wo4DjKL2PxtWWRkVlAgHi2YLfPvSNVXrnrRiEQoyC5tLheTxB+Y0X2rx3CY="],
   ["c32f6a38b593ecc7eedec6098b1d8d1273a26f2aea219a6dc3f3eafbbd1b1b5f", "LcTkvR+jI6UlY6IBf0ltbv1NAHfUve+Ebk2ilKL0tMRORTsbwuTSm3AMyF0IulekdyWh+BidAdD3hA9y7yEJkGo8EOdEKpdBiluCWmhw9p/f3qCOH4Wb7Dtx2CdHNmPlOJk9yubCz9ZpsocFHOrnh/+tiJHe4Fgxq26UowiXDbkdIQWYy6OvcL5Hh6uyu+tjXcAtnXUexIdJv8/tlOxopcRAV467U2NYirIj8xlAd5v8+gnaMU6x7Ic5"],
   ["9b2d0c3ea2a625d9400d0c2b4ea3dad56c805afe04835ef3234ec1de303cefe5", "MI/YlUosM0jPeXvb9M8GiPWbwJrvvoyaiPQRPjuxtWxtYEWQOdU9igOBlkiDT8NAC8hdmLMY2r2VPY3sUZiD4rJW8CPMvJHqhdtv5jo/d6sMiRVJ7HOGm6xfI7+RQNxdJKo2s4fcewtssQ/n27CMUw9dVENrJjBlUHH3wd8M3KrXcZ/o4/SNjKjTWju2OmphaW/Sy/h5tonkB7yw99kSEqqTMK335CCiAQ=="],
   ["43e702a615c5f19e1c0ef807763bf5f109acec791af839ee4736b01c0f8d692f", "bJmSQ/BbRF9rmXGMx9YeBOUzvenR1qkgXLfaNjMuvA+FgQR7i1KUmuytJtZjJckt3bTHyzOYeO84mkGMyh2Gyc0tK+G02zWpSNxxz0Q0FKjD1U9JCH4dQcmfzJiWwoFiVd9QVnw7RShjxAzJZBcMOObxIcp+5KqYoGDEg1GrBwzZ6FOgshFDQ1BInyiHiWzEppv8RcvkGNvsIwzYQe2MpruzwycZ4Mc0FQ=="],
@@ -582,7 +583,7 @@
         let path = financeDestination(params.get("path") || "");
         try {
           path = await portfolioDestination(path);
-          if (path.startsWith("20_Work/Finance/01 Familieportefeuille/Onderbouwing/")) path = await supportingPortfolioPath(path);
+          if (path.startsWith("20_Work/Finance/01 Familieportefeuille/")) path = await supportingPortfolioPath(path);
         } catch {
           if (request === navigationRequest) fail("The local link lookup could not be completed.");
           return;
