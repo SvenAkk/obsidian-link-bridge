@@ -181,6 +181,9 @@
       }
 
       const portfolioRoutes = new Map([
+  ["56cdbb77b9ed907146cfe72399ca1842593aba5581c047e6ee350ce3ed829bdd", "uI6M36Zh/ygRknYmrcaGKcd9i058dF1S4RCjFDrdA9+0uKt+P/E/2z/gBqynf7peVvlaY1kknfHBXR4wuxuVxhefRV8qZ5jaynNiSp1k3ob4UfTC5wq370VwlhADuaJYKNTtxIJT0Q=="],
+  ["583bc87f0c0287c25755d0e8ca94cb56b6effd354c8d26e05ce8ae9081c82e0c", "Jy6Jmt+nIek4KRXSfPbR8lMKDQsgir0+aKI6Cneynok+AT7vJIFQ92ZDa76qthLEd2SA+ep6UJY="],
+  ["d106931631f7e83abdda00456ce291c9267215ec36363b06243d580db5f48ba6", "ytRzADWLfcebNajraQbR2nf7B+SAdUTWzp8DE8Ba6lUHPCimuRrIUKZTAYTw9tldmjB/V+jIscu++nKTq3RRnWVaoEipiq8RggJSUHziV68="],
   ["3de9e023cf1401c8189959ff79a980b3c2a5a6d7dcc02e3e4de42cf8689e58a7", "13LifD90XY8Qs+WSbDWSSZp2a1+dv/7VAlvUozeDeVqXdSJO4ly9CHbSrrNlI5gpPfgGfTt+QrhdGZSnBJ4k6q7r9t0MundJKhNJpAhwHHC5mARDg+gO6CXIFd59WLafkBNw73lJCP/ylXeXDHyAkrnaxkYGo1T6IoBTlyY4vitHlFD7TYCglTn0z1P6swaf2fmT1w8+ldVD3CYvdcA28ieJEsFxYnuMd3EYzNa1+SOey1s2/xTmPnEM"],
   ["780b2fa61ece72ed3db87a88c5d9b40978e4eff56cc2f1ceea59af0df54ec9aa", "K5xfJ6C9RZU1xTwqephYlpZWMjLwuF1E0r6vmgLniLPNeChpu+QDpnxvGZN8nh8C0lbTxVxej4amPfhYWIHn2G2QHkVHssm6bG4+8uX/yz/uFuUzCgbceVl0Y6OEfPGDl51RqsAaS1eQW8JkhJxTpnaA6hVHnUC12W6IjJBEX/MlQMvd6mX5M+lRPZbYhw=="],
   ["905605f71bb8dbdac7b2d72804e2605b61728f378604dc3371b456a9926f1a9b", "9wzRwh1mJrruSMqdyHK91y0XVWK17ryuufAuXqvExe0OBv5ipqCTXdsQX5xwvXQEF6p3C8fYzIpsZoZ/4Uv0uRcHgyg8h+HQl2soy53Fl5zok5wUVvDs6bZ7506kD7YLVAh6A3VEUqdQDVn1XPCKtjs="],
@@ -486,7 +489,7 @@
 
       async function supportingPortfolioPath(path) {
         const parts = path.split("/");
-        if (parts[1] !== "Real Estate" && parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && !(parts[1] === "Travel" && parts[2] === "Trips") && parts[1] !== "Rotaract" && !((parts[1] === "AI and PKM" || parts[1] === "IT and Infrastructure") && parts[2] === "Reports")) return path;
+        if (parts[1] !== "Wine" && !(parts[1] === "People" && parts[2] === "Social Dining") && parts[1] !== "Real Estate" && parts[2] !== "03 Investments" && parts[2] !== "04 Successie" && parts[2] !== "Tax" && parts[2] !== "Education" && parts[2] !== "Notes" && !(parts[1] === "Travel" && parts[2] === "Trips") && parts[1] !== "Rotaract" && !((parts[1] === "AI and PKM" || parts[1] === "IT and Infrastructure") && parts[2] === "Reports")) return path;
         const encoder = new TextEncoder();
         for (let count = parts.length; count >= 3; count--) {
           const prefix = parts.slice(0, count).join("/") + (count < parts.length ? "/" : "");
@@ -504,7 +507,7 @@
       }
 
       async function portfolioDestination(path) {
-        if ((path.startsWith("20_Work/Real Estate/") || path.startsWith("20_Work/AI and PKM/Reports/") || path.startsWith("20_Work/Rotaract/") || path.startsWith("20_Work/IT and Infrastructure/Notes/Smart Home/") || path.startsWith("20_Work/IT and Infrastructure/Reports/") || path.startsWith("20_Work/Travel/Trips/")) && path.endsWith(".md")) return supportingPortfolioPath(path);
+        if ((path.startsWith("20_Work/Wine/") || path.startsWith("20_Work/People/Social Dining/") || path.startsWith("20_Work/Real Estate/") || path.startsWith("20_Work/AI and PKM/Reports/") || path.startsWith("20_Work/Rotaract/") || path.startsWith("20_Work/IT and Infrastructure/Notes/Smart Home/") || path.startsWith("20_Work/IT and Infrastructure/Reports/") || path.startsWith("20_Work/Travel/Trips/")) && path.endsWith(".md")) return supportingPortfolioPath(path);
         if (!path.startsWith("20_Work/Finance/") || !path.endsWith(".md")) return path;
         const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(path));
         const key = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
