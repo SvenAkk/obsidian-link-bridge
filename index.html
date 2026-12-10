@@ -103,6 +103,7 @@
       const VAULT = "Workspace";
       const MAX_PATH_LENGTH = 2048;
       const MAX_LINE = 10000000;
+      const MAX_HEADING = 300;
       const title = document.getElementById("title");
       const status = document.getElementById("status");
       const destination = document.getElementById("destination");
@@ -988,6 +989,14 @@
         return Number.isSafeInteger(line) && line >= 1 && line <= MAX_LINE ? line : null;
       }
 
+      // A heading survives edits above it; a line number drifts. Printed PDFs use headings.
+      function parseHeading(value) {
+        if (value === null) return null;
+        const heading = value.trim();
+        if (heading === "" || heading.length > MAX_HEADING || /[\u0000-\u001f\u007f]/.test(heading)) return undefined;
+        return heading;
+      }
+
       let navigationRequest = 0;
       async function openFromFragment() {
         resetHandoff();
@@ -1011,6 +1020,7 @@
         if (request !== navigationRequest) return;
         const rawLine = params.get("line");
         const line = parseLine(rawLine);
+        const heading = parseHeading(params.get("heading"));
 
         if (!validVaultPath(path)) {
           fail("The link does not contain a valid vault-relative Markdown path.");
@@ -1022,14 +1032,20 @@
           return;
         }
 
+        if (heading === undefined) {
+          fail("The requested heading is invalid.");
+          return;
+        }
+
         const query = [
           `vault=${encodeURIComponent(VAULT)}`,
           `filepath=${encodeURIComponent(path)}`
         ];
-        if (line !== null) query.push(`line=${line}`);
+        if (heading !== null) query.push(`heading=${encodeURIComponent(heading)}`);
+        else if (line !== null) query.push(`line=${line}`);
 
         const obsidianUri = `obsidian://advanced-uri?${query.join("&")}`;
-        const label = line === null ? path : `${path}:${line}`;
+        const label = heading !== null ? `${path}#${heading}` : line === null ? path : `${path}:${line}`;
 
         if (redirectTimer !== null) window.clearTimeout(redirectTimer);
         history.replaceState(null, "", `${location.pathname}${location.search}`);
